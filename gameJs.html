@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen m-0 p-0 flex flex-cols-1 items-center justify-center">
+    <div class=" h-[600px] w-[800px] bg-green-900 p-[100px]">
+        <div class="h-[500px] w-[300px] bg-black pl-[70px] pt-[4px]">
+            <div id="vert" class="mt-[20px] h-[130px] w-[130px] bg-green-900 rounded-[80px]"></div>
+            <div  id="orange"class="mt-[20px] h-[130px] w-[130px] bg-orange-700 rounded-[80px]"></div>
+            <div  id="rouge"class="mt-[20px] h-[130px] w-[130px] bg-red-900 rounded-[80px]"></div>
+            
+        </div>
+        <p id="txt" class="text-[100px] mt-[20px]">HERES</p>
+    </div>
+</body>
+<script>
+    a = document.getElementById('vert');
+    b = document.getElementById('orange');
+    c = document.getElementById('rouge');
+    text = document.getElementById('txt');
+
+    function arc1(){
+        a.classList.replace('bg-green-900','bg-green-400');
+        text.textContent = " A LA UNE ";
+    }
+    function arc2(){
+         a.classList.replace('bg-green-400','bg-green-900');
+        b.classList.replace('bg-orange-700','bg-orange-400');
+        text.textContent = "2";
+    }
+    function arc3(){
+         b.classList.replace('bg-orange-400','bg-orange-700');
+        c.classList.replace('bg-red-900','bg-red-400');
+        text.textContent = "3";
+    }
+    function arc4(){
+        text.textContent = 'Go';
+        window.open('gamejs2.html','');
+    }
+
+    (function clignontant(){
+       var nbre ;
+      setTimeout(arc1,2000);
+      setTimeout(arc2,4000);
+      setTimeout(arc3,6000);
+      setTimeout(arc4,8000);
+    })()
+</script>
+</html>

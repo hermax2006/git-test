@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #titre{
+            animation : mouve 5s linear;
+        }
+        @keyframes mouve{
+            0%,100%{
+                transform : translate(200px, 0);
+                color : rgb(1, 228, 244);
+                font-size: 30px;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            }
+            50%{
+                transform : translate(0, 0);
+                color : white;
+            }
+
+        }
+        body{background-color: black;
+            display: grid;
+            gap : 30px;
+            padding-left: 200px;
+        }
+        .operateur{
+            display: flex;
+            justify-content: cneter;
+            align-items: center;
+            width: 900px;
+            height: 200px;
+            gap : 100px;
+        }
+         .operateur input{
+            width: 200px;
+            font-size: x-large;
+            padding : 20px 10px;
+            border-radius: 20px;
+            border : none;
+        }
+        input[type="text"]{
+            font-size: 50px;
+            width: 700px;
+            border-radius: 20px;
+            border : none;
+            transition :all 1s ease-in;
+        }
+        input[type="text"]:hover{
+            background-color: black;
+            color: white;
+             box-shadow: 0 0 10px 10px white;
+        }
+        input[type="button"]:hover{
+            background-color: black;
+            color: rgb(245, 245, 245);
+            transform: scale(1,1);
+            box-shadow: 0 0 10px 10px white;
+            transition: all 1s ease;
+        }
+    </style>
+</head>
+<body>
+    
+    <p style="color: azure;" id="titre"> CALCULATRICE NUMERIQUE  </p>
+    <input type="text" id="nbr1" name="p_nombre" placeholder="entrer votre premier nombre">
+    <input type="text" id="nbr2" name="s_nombre" placeholder="entrer votre second nombre">
+    <input type="text" id="nbr3" name="resultat">
+<div class="operateur"> 
+    <input type="button" value="+">
+    <input type="button" value="-">
+    <input type="button" value="*">
+    <input type="button" value="/">
+    <input type="number" name="eee" id="ff">
+</div>
+<script>
+       
+        function addition(){
+             const n1 = document.getElementById('nbr1').value;
+        const n2 = document.getElementById('nbr2').value;
+        const result = document.getElementById('nbr3');
+        let resultat;
+            resultat = Number(n1) + Number(n2);
+            result.value = resultat;
+        }
+        function multiplication(){
+             const n1 = document.getElementById('nbr1').value;
+        const n2 = document.getElementById('nbr2').value;
+        const result = document.getElementById('nbr3');
+        let resultat;
+            resultat = Number(n1) * Number(n2);
+            result.value  = resultat;
+        }
+        function soustraction(){
+             const n1 = document.getElementById('nbr1').value;
+        const n2 = document.getElementById('nbr2').value;
+        const result = document.getElementById('nbr3');
+        let resultat;
+            resultat = Number(n1) - Number(n2);
+               result.value = resultat;
+        }
+        function division(){
+             const n1 = document.getElementById('nbr1').value;
+        const n2 = document.getElementById('nbr2').value;
+        const result = document.getElementById('nbr3');
+        let resultat;
+            if(Number(n2)=== 0){
+                alert("erreur");
+            }
+            else{  
+            resultat = Number(n1)/ Number(n2);
+              result.value = resultat;
+            }
+        }
+
+        var A = document.querySelector('input[value="+"]');
+        var B = document.querySelector('input[value="-"]');
+        var C = document.querySelector('input[value="*"]');
+        var D = document.querySelector('input[value="/"]');
+        A.addEventListener('click',addition);
+        B.addEventListener('click',soustraction);
+        C.addEventListener('click',multiplication);
+        D.addEventListener('click',division);
+
+    </script>
+</body>
+</html>à
