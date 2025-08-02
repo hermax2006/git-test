@@ -1,0 +1,213 @@
+<!DOCTYPE HTML>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>clavier</title>
+	<style>
+	body{
+     background:linear-gradient( to top, #d7cfd6  ,#e2b5dd 25%, #795a75 100%);
+     margin: 0;
+     padding: 0;
+     align-items: center;
+     display:flex;
+     height: 100vh;
+     justify-content: center;
+    
+}	
+.clavier{
+    border-radius: 40px ;
+    background-color: rgba(255, 255, 255);
+    padding: auto ;
+    width:600px;
+    box-shadow: 0 12px 45px rgba(50, 100, 160, 0.45);
+    position: relative;
+}
+     @property --angle{
+        syntax: "<angle>";
+        initial-value: 0deg;
+         inherits: false;
+}
+.clavier::after,.clavier::before{
+    content: '';
+    border-radius: 40px ;
+    background: rgba(172, 105, 105, 0.7);
+    padding: 30px ;
+    position: absolute;
+    height: 300px;
+    width:600px;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    z-index: -1;
+    background-image: conic-gradient(from var(--angle),transparent 70%, #c71760 );
+    animation: 3s spin linear infinite;
+    
+}
+.clavier::before{
+  filter: blur(1.5rem);
+  opacity: 0.5;
+}
+@keyframes spin{
+  form{
+       --angle:0deg;
+  }
+  to{
+      --angle:360deg;
+  }
+
+}
+
+
+.boutons{
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 10px;
+}
+ button {
+            padding: 15px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background-color: #f8f7f7; 
+            color: rgb(15, 3, 3);
+            box-shadow: 0 0 5px #352533,0 0 25px #4d1845,0 0  50px #3b1a37,0 0 100px #220d1f;
+
+        }
+button:hover{
+  box-shadow: 0 0 5px #f017d3,0 0 25px #f017d3,0 0  50px #f382e4,0 0 100px #f017d3;
+}
+ button.clear{
+      background-color: rgba(233, 14, 185, 0.7);
+       border-radius: 16px 48px 96px 16px ;
+       grid-column: span 2 ;
+ }
+button.clear:hover{
+      background-color: rgba(243, 101, 212, 0.7);
+      box-shadow: 0 0 5px #352533,0 0 25px #4d1845,0 0  50px #3b1a37,0 0 100px #220d1f;
+
+ }
+  button.chiffre{
+      background-color:#f8f7f7; 
+      grid-column: span 2 ;
+      border-radius: 10px 10px 10px 30px;
+ }
+
+    
+ 
+ 
+ button.space  {
+       grid-column: span 4 ;
+       background-color: rgba(43, 8, 35, 0.7);
+ }
+ button.recherche {
+        grid-column: span 2;
+        background-color:#f8f7f7; 
+         border-radius: 10px 10px 30px 10px ;
+ }
+
+</style>
+</head>	
+<body>
+<div class="clavier"> 
+     <div class="boutons">
+                    <button onclick="appendToDisplay('1')">1</button>
+                    <button onclick="appendToDisplay('2')">2</button>
+                    <button onclick="appendToDisplay('3')">3</button>
+                    <button onclick="appendToDisplay('4')">4</button>
+                    <button onclick="appendToDisplay('5')">5</button>
+                    <button onclick="appendToDisplay('6')">6</button>
+                    <button onclick="appendToDisplay('7')">7</button>
+                    <button onclick="appendToDisplay('8')">8</button>
+                    <button onclick="appendToDisplay('9')">9</button>
+                    <button onclick="appendToDisplay('0')">0</button>
+                    <button onclick="appendToDisplay('a')">a</button>
+                    <button onclick="appendToDisplay('z')">z</button>
+                    <button onclick="appendToDisplay('e')">e</button>
+                    <button onclick="appendToDisplay('r')">r</button>
+                    <button onclick="appendToDisplay('t')">t</button>
+                    <button onclick="appendToDisplay('y')">y</button>
+                    <button onclick="appendToDisplay('u')">u</button>
+                    <button onclick="appendToDisplay('i')">i</button>
+                    <button onclick="appendToDisplay('o')">o</button>
+                    <button onclick="appendToDisplay('p')">p</button>
+                    <button onclick="appendToDisplay('q')">q</button>
+                    <button onclick="appendToDisplay('s')">s</button>
+                    <button onclick="appendToDisplay('d')">d</button>
+                    <button onclick="appendToDisplay('f')">f</button>
+                    <button onclick="appendToDisplay('g')">g</button>
+                    <button onclick="appendToDisplay('h')">h</button>
+                    <button onclick="appendToDisplay('j')">j</button>
+                    <button onclick="appendToDisplay('k')">k</button>
+                    <button onclick="appendToDisplay('l')">l</button>
+                    <button onclick="appendToDisplay('m')">m</button>
+                    <button class="clear" onclick="shift()">⇧</button>
+                    <button onclick="appendToDisplay('w')">w</button>
+                    <button onclick="appendToDisplay('x')">x</button>
+                    <button onclick="appendToDisplay('c')">c</button>
+                    <button onclick="appendToDisplay('v')">v</button>
+                    <button onclick="appendToDisplay('b')">b</button>
+                    <button onclick="appendToDisplay('n')">n</button>
+                    <button class="clear" onclick="backspace()">←</button>
+                    <button class= "chiffre" onclick="appendToDisplay('123')">123</button>
+                    <button onclick="appendToDisplay(',')">,</button>
+                    <button class="space" onclick="appendToDisplay('')">space</button>
+                    <button onclick="appendToDisplay('?')">?</button>
+                    <button class="recherche" onclick="appendToDisplay('🔍')">🔍</button>
+                   
+     
+     </div>
+</div>
+</body>			
+	  <script>
+        let currentDisplay = '0';
+        const display = document.getElementById('ecran');
+        
+        function updateDisplay() {
+            display.textContent = currentDisplay;
+        }
+        
+        function appendToDisplay(value) {
+            if (currentDisplay === '0' && value !== '.') {
+                currentDisplay = value;
+            } else {
+                currentDisplay += value;
+            }
+            updateDisplay();
+        }
+        
+        function clearDisplay() {
+            currentDisplay = '0';
+            updateDisplay();
+        }
+        
+        function backspace() {
+            if (currentDisplay.length === 1) {
+                currentDisplay = '0';
+                } else {
+                currentDisplay = currentDisplay.slice(0, -1);
+            }
+            updateDisplay();
+        }
+        
+        function calculate() {
+            try {
+                currentDisplay = eval(currentDisplay).toString();
+            } catch (error) {
+                currentDisplay = 'Erreur';
+            }
+            updateDisplay();
+        }
+        function toggleSign() {
+    if (currentDisplay !== '0') {
+        if (currentDisplay.startsWith('-')) {
+            currentDisplay = currentDisplay.slice(1);
+        } else {
+            currentDisplay = '-' + currentDisplay;
+        }
+        updateDisplay();
+    }
+}
+
+    </script>
+</html>

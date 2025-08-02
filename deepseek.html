@@ -1,0 +1,224 @@
+<!--DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Système Solaire Animé</title>
+    <style>
+        body {
+            background-color: #000;
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .systeme-solaire {
+            position: relative;
+            width: 800px;
+            height: 800px;
+        }
+
+        /* Soleil */
+        .soleil {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #ffde00, #ff8c00);
+            border-radius: 50%;
+            box-shadow: 0 0 50px #ff8c00;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+
+        /* Orbites (trajectoires circulaires) */
+        .orbite {
+            position: absolute;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Planètes */
+        .planete {
+            position: absolute;
+            border-radius: 50%;
+            transform-origin: center;
+        }
+
+        /* Mercure */
+        .mercure {
+            width: 8px;
+            height: 8px;
+            background: #a9a9a9;
+            top: 50%;
+            left: 50%;
+            margin-top: -4px;
+            margin-left: -4px;
+            animation: orbite-mercure 8s linear infinite;
+        }
+
+        @keyframes orbite-mercure {
+            0% { transform: rotate(0deg) translateX(60px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(60px) rotate(-360deg); }
+        }
+
+        /* Vénus */
+        .venus {
+            width: 15px;
+            height: 15px;
+            background: #e6c229;
+            top: 50%;
+            left: 50%;
+            margin-top: -7.5px;
+            margin-left: -7.5px;
+            animation: orbite-venus 7s linear infinite;
+        }
+
+        @keyframes orbite-venus {
+            0% { transform: rotate(0deg) translateX(100px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(100px) rotate(-360deg); }
+        }
+
+        /* Terre */
+        .terre {
+            width: 16px;
+            height: 16px;
+            background: #1da1f2;
+            top: 50%;
+            left: 50%;
+            margin-top: -8px;
+            margin-left: -8px;
+            animation: orbite-terre 5s linear infinite;
+        }
+
+        @keyframes orbite-terre {
+            0% { transform: rotate(0deg)/* translateX(150px) rotate(0deg)*/; }
+            100% { transform: rotate(360deg)/* translateX(150px) rotate(-360deg)*/; }
+        }
+
+        /* Mars */
+        .mars {
+            width: 32px;
+            height: 32px;
+            background: #c1440e;
+            top: 50%;
+            left: 50%;
+            
+            animation: orbite-mars 4s linear reverse;
+        }
+
+        @keyframes orbite-mars {
+            0% { transform: rotate(0deg) translateX(200px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(200px) rotate(-360deg); }
+        }
+
+        /* Jupiter */
+        .jupiter {
+            width: 30px;
+            height: 30px;
+            background: #e3b04b;
+            top: 50%;
+            left: 50%;
+            margin-top: -15px;
+            margin-left: -15px;
+            animation: orbite-jupiter 3s linear infinite;
+        }
+
+        @keyframes orbite-jupiter {
+            0% { transform: rotate(0deg) translateX(280px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(280px) rotate(-360deg); }
+        }
+
+        /* Saturne */
+        .saturne {
+            width: 125px;
+            height: 125px;
+            background: #f5c87d;
+            top: 50%;
+            left: 50%;
+            margin-top: -12.5px;
+            margin-left: -12.5px;
+            animation: orbite-saturne 2s linear infinite;
+        }
+
+        /* Anneaux de Saturne */
+        .saturne::after {
+            content: "";
+            position: absolute;
+            width: 50px;
+            height: 10px;
+            background: rgba(210, 180, 140, 0.5);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(20deg);
+        }
+
+        @keyframes orbite-saturne {
+            0% { transform: rotate(0deg) translateX(350px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(350px) rotate(-360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="systeme-solaire">
+        <div class="soleil"></div>
+        
+    
+        <div class="orbite" style="width: 120px; height: 120px;"></div>
+        <div class="orbite" style="width: 200px; height: 200px;"></div>
+        <div class="orbite" style="width: 300px; height: 300px;"></div>
+        <div class="orbite" style="width: 400px; height: 400px;"></div>
+        <div class="orbite" style="width: 560px; height: 560px;"></div>
+        <div class="orbite" style="width: 700px; height: 700px;"></div>
+        
+
+        <div class="planete mercure"></div>
+        <div class="planete venus"></div>
+        <div class="planete terre"></div>
+        <div class="planete mars"></div>
+        <div class="planete jupiter"></div>
+        <div class="planete saturne"></div>
+    </div>
+</body>
+</html-->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>3D Cube</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <script>
+    // Crée une scène, une caméra et un rendu
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    // Ajoute un cube
+    const geometry = new THREE.BoxGeometry();
+    const material = new THREE.MeshBasicMaterial({ color: 0x00ff00 });
+    const cube = new THREE.Mesh(geometry, material);
+    scene.add(cube);
+    camera.position.z = 5;
+
+    // Animation
+    function animate() {
+      requestAnimationFrame(animate);
+      cube.rotation.x += 0.01;
+      cube.rotation.y += 0.01;
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>
